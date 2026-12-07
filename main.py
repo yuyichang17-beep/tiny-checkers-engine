@@ -1,7 +1,8 @@
+# v5
 import json as J,os,sys
 import urllib.request as U
 E=os.environ["MAKEFUN_ENV_URL"]
-N=20000
+N=25000
 M=100000
 F="abcdefgh"
 # tables
@@ -106,7 +107,8 @@ def nx(b,p,a,B,s,y):
   if b0>a:a=b0
   if a>=B:break
  f=2 if b0<=a0 else 1 if b0>=B else 0
- if len(T)<200000:T[k]=(b0,p,f,bm)
+ if len(T)>=200000:T.clear() # refresh
+ T[k]=(b0,p,f,bm)
  if f==1 and not bm[1] and not bm[2]:
   g=L.setdefault(y,[])
   if bm not in g:g.insert(0,bm);del g[2:]
